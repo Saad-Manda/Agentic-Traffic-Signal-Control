@@ -58,12 +58,14 @@ and the validator passes.
 ## Files changed
 | File | Action | What changed | Why |
 |---|---|---|---|
-| `report/report.docx` | created (untracked) | Word report in the template design, 14 pages; all colours except the figures set to black | user request |
+| `report/report.docx` | created (committed 30 Nov) | Word report in the template design, 14 pages; all colours except the figures set to black | user request |
 | `report/Report_Template.docx` | unchanged (untracked, added by the user) | — | design source |
 | `worklog/031-…`, `worklog/README.md` | created / modified | this entry and its index row | work log rule |
 
 ## Commits
-None yet. Neither `.docx` file is committed.
+- `06a3c9e` docs(worklog): this entry.
+- 30 Nov: `report/report.docx` committed at the user's request (reverses the 030 choice to keep
+  Word exports out of the repo). `report/Report_Template.docx` stays untracked.
 
 ## Next
 User review in Word. The conversion scripts (`flatten.py`, `post.py`, `build.sh` and helpers) are
