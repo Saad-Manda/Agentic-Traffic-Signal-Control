@@ -68,7 +68,9 @@ Table 1 and Figure 2 are built from `test_robustness.csv` and `test_efficiency.c
 | Training settings in Algorithm 1 | 100 episodes, Bernoulli(0.8) masks | `configs/ugmarl.yaml`, `report/checks/algorithm_check.md` |
 | Networks, episode, decision interval, state size | 3×4 / 4×4, 1 h, 15 s, 44 values | `docs/evaluation_protocol.md` |
 | "gap is spread over all intersections and is not caused by the gate" | – | `docs/analysis.md` §error analysis |
-| Contributions: 5 seeds, 6 test conditions, unseen city | – | `docs/evaluation_protocol.md`, `docs/results/test_robustness.md`, `heldout_generalisation.md` |
+| Contributions: "six test conditions", Hangzhou 4×4, "level with DQN" (410.0 vs 410.4 s), "IDQN cannot transfer" | – | `docs/results/test_robustness.md`, `heldout_generalisation.md` |
+| Contributions: "weights rank neighbours correctly" | – | `docs/results/attention_faithfulness.md` (replacement test, rule fixed before the runs) |
+| Contributions: prior ensembles only explore [3], gate a single vehicle [5], Com-MP lets the rule always decide [4] | – | "Statements about other work" below |
 | References [1]–[5] | 5 of the report's 10 | `report/references.bib` (verified 15 Nov) |
 
 ## Statements about other work

@@ -15,32 +15,32 @@ problem:
   heading: "Problem"
   text: >-
     Reinforcement-learning (RL) signal controllers cut travel time, but they cannot tell
-    when a decision is unreliable and they break down when detector readings differ from
+    when a decision is unreliable and break down when detector readings differ from
     training. Max-Pressure [1] keeps queues stable but cannot learn. **Aim:** a controller
-    that learns, knows when it is unsure, and then hands the decision to a safe rule.
+    that learns, knows when it is unsure, and then hands over to a safe rule.
 
 existing:
   heading: "Existing frameworks and their limits"
   items:
-    - "**Fixed-Time** (conventional): ignores traffic; {tt@fixed_time@clean} s on the test flow."
-    - "**Max-Pressure** (conventional): stable, not learned; {regret@max_pressure@clean} s behind the best controller on clean data."
-    - "**Shared DQN** (single agent): best on clean data, but no reliability signal; {tt@dqn@noise0.2} s at detector noise 0.2."
-    - "**IDQN** (multi-agent): one network per intersection, cannot move to another city; {tt@idqn@noise0.2} s at noise 0.2."
+    - "**Fixed-Time** (conventional): ignores traffic."
+    - "**Max-Pressure** (conventional): queue-stable [1], but cannot learn."
+    - "**Shared DQN** (single agent): best when clean, no reliability signal."
+    - "**IDQN** (multi-agent): one network per intersection, cannot transfer."
 
 contributions:
   heading: "Contributions"
   items:
-    - "**Formulation, data:** baseline limits measured on identical flows; observations scaled by lane capacity, nothing fitted."
-    - "**Model, theory:** Q-head disagreement σ picks the learned or Max-Pressure phase [3, 4, 5]; stability proven for the fallback only [1]."
-    - "**Gain:** smallest worst-case regret ({regret@ugmarl@worst} s); attention tested [2]."
-    - "**Validation:** 5 seeds, 6 test conditions, unseen city."
+    - "**Uncertainty-gated control.** Per intersection and decision, the Q-heads' disagreement σ picks the learned phase or Max-Pressure [1]; τ is set on validation. Prior ensembles only explore [3], gate a single vehicle [5], or let the rule always decide (Com-MP [4])."
+    - "**Fixes the RL collapse under faulty detectors.** Same weights: {tt@ugmarl-nogate@noise0.2} → {tt@ugmarl@noise0.2} s at noise 0.2. At most {regret@ugmarl@worst} s behind the best controller in six test conditions (baselines {regret@baselines@range} s)."
+    - "**Every decision can be traced.** σ, the gate outcome and attention weights are logged per decision; a perturbation check confirmed the weights rank neighbours correctly [2]."
+    - "**One network, unseen city.** Capacity-scaled inputs let it run on Hangzhou (4×4) without retraining: {tt@ugmarl@hz-all} s, level with DQN; IDQN cannot transfer."
 
 setup:
   heading: "Data and protocol"
   items:
-    - "**Jinan** 3×4: separate flow files for train, validation and test. **Hangzhou** 4×4 is held out."
-    - "**CityFlow**, reward −|pressure|, 1 h episodes, a decision every 15 s; 44 observed values per intersection, scaled by lane capacity."
-    - "Choices use train and validation only. Test and Hangzhou **run once**, models locked, **seeds 0–4**."
+    - "**Jinan** 3×4: train / val / test flows; **Hangzhou** 4×4 held out."
+    - "**CityFlow**, 1 h episodes, decision every 15 s, reward −|pressure|."
+    - "Tuned on validation; test runs once, models locked, **seeds 0–4**."
 
 method:
   heading: "Method: UG-MARL"
