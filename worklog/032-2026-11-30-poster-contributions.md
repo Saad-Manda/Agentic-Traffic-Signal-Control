@@ -59,7 +59,7 @@ is already 7.8 pt on a 13.33 in slide. Trimming text was chosen instead.
 | `worklog/README.md` | modified | index row 032 | work log rule |
 
 ## Commits
-Not committed yet.
+`7bee566` docs(poster): rewrite contributions as four idea-first bullets
 
 ## Next
 User review of the poster. Decide whether report §1.5 should follow the same four ideas.
